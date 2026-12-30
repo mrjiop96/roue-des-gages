@@ -1,0 +1,64 @@
+:root { --nuit: #1B0B30; --violet: #7A35D6; --braise: #F2541B; --or: #FFB224; --craie: #FFF3DF; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: transparent; }
+body { font-family: Bahnschrift, "Arial Narrow", sans-serif; font-stretch: 75%; color: var(--craie); }
+
+#scene {
+  --t: min(94vw, 65vh);
+  height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2vh;
+  opacity: 0; transform: translateY(6vh) scale(.92); transition: opacity .35s, transform .45s cubic-bezier(.2, 1.3, .4, 1);
+}
+#scene.visible { opacity: 1; transform: none; }
+#cadre { position: relative; width: var(--t); height: var(--t); margin-top: 6vh; flex: none; }
+#roue { width: 100%; height: 100%; display: block; }
+#roue text { font-weight: 700; font-size: 50px; text-anchor: end; dominant-baseline: central; }
+#flamme { position: absolute; left: 50%; top: -9%; height: 14%; transform: translateX(-50%) rotate(var(--coup, 0deg)); transform-origin: 50% 15%; }
+
+#resultat {
+  display: flex; flex-direction: column; justify-content: center;
+  min-height: 13vh; max-width: 94vw; padding: 1.4vh 3vh 1.6vh; text-align: center;
+  background: var(--nuit); border: .5vh solid var(--or); border-radius: 1.2vh;
+  visibility: hidden; transform: scale(.7);
+}
+#resultat.montre { visibility: visible; transform: none; transition: transform .4s cubic-bezier(.2, 1.6, .4, 1); }
+#gage { font-size: min(4.6vh, 5.6vw); line-height: 1.1; text-wrap: balance; }
+#temps:empty, #auteur:empty { display: none; }
+#temps { font-size: min(5vh, 6vw); line-height: 1.1; color: var(--or); font-variant-numeric: tabular-nums; }
+#auteur { margin-top: .6vh; font-size: min(2.6vh, 3.4vw); color: var(--or); }
+
+/* Comptes à rebours : en bas, seulement quand la roue n'est pas affichée */
+#minuteurs { position: fixed; inset: auto 0 2vh; display: flex; flex-direction: column; align-items: center; gap: 1vh; }
+#scene.visible + #minuteurs { visibility: hidden; }
+.minuteur {
+  display: flex; align-items: center; gap: 2.4vh; max-width: 94vw; padding: 1vh 2.4vh;
+  background: var(--nuit); border: .5vh solid var(--violet); border-radius: 1.2vh; font-size: min(3.2vh, 4vw); line-height: 1.15;
+}
+.minuteur b { flex: none; font-size: 1.7em; color: var(--or); font-variant-numeric: tabular-nums; }
+.minuteur.fin { border-color: var(--or); }
+.minuteur.attente { order: 1; gap: 1.4vh; padding: .6vh 1.6vh; font-size: min(2.5vh, 3.1vw); transition: transform .25s; transform-origin: 50% 100%; }
+.minuteur.attente b { font-size: 1.25em; }
+.minuteur.attente.insiste { transform: scale(1.4); border-color: var(--or); }
+
+/* Vote pour changer un gage */
+#vote { width: 94vw; padding: 2vh 2.4vh; background: var(--nuit); border: .5vh solid var(--or); border-radius: 1.2vh; }
+#vote h2 { margin: 0; font-size: min(3.8vh, 4.6vw); line-height: 1.15; text-align: center; text-wrap: balance; }
+#vote ol { list-style: none; margin: 1.6vh 0; padding: 0; display: grid; gap: 1vh; }
+#vote li {
+  display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 1.8vh; padding: .8vh 1.8vh .8vh .8vh; border-radius: .8vh;
+  font-size: min(3vh, 3.7vw); line-height: 1.15; background: linear-gradient(var(--violet) 0 0) no-repeat 0 / var(--part, 0%) 100%, #3A1A66; transition: background-size .3s;
+}
+#vote li b { width: 1.6em; line-height: 1.6em; text-align: center; font-size: 1.2em; color: var(--nuit); background: var(--or); border-radius: .5vh; }
+#vote li em { font-style: normal; font-weight: 700; font-size: 1.3em; font-variant-numeric: tabular-nums; }
+#vote p { margin: 0; text-align: center; font-size: min(3.2vh, 4vw); color: var(--or); font-variant-numeric: tabular-nums; }
+.essai #vote { width: min(94vw, 88vh); } /* même largeur que sur le stream */
+.essai #vote li { cursor: pointer; }
+
+/* Page d'essai seulement (index.html?essai) : faux décor de jeu et boutons */
+.essai { background: linear-gradient(#3f78b8 0 30%, #e9b98a 52%, #b5522a 53%, #6e2a17); }
+#essai { position: fixed; left: 24px; top: 24px; width: 220px; display: grid; gap: 10px; font-size: 18px; }
+#essai button { font: inherit; font-weight: 700; padding: 12px 16px; border: 0; border-radius: 8px; background: var(--craie); color: var(--nuit); cursor: pointer; }
+#essai #lancer { background: var(--or); }
+#essai button:focus-visible { outline: 4px solid var(--violet); outline-offset: 2px; }
+#essai button:disabled { opacity: .55; cursor: default; }
+#essai p { margin: 0; padding: 10px 12px; border-radius: 8px; background: var(--nuit); }
